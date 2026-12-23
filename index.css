@@ -39,19 +39,19 @@ body::before {
 .stage {
     display: grid;
     place-items: end center;
-    padding-bottom: 6dvh;
+    padding-bottom: 2dvh;
     min-height: 0;
 }
 
 @media (max-aspect-ratio: 3/4) {
     .stage {
-        padding-bottom: 14dvh;
+        padding-bottom: 8dvh;
     }
 }
 
 .yapper_wrap {
     position: relative;
-    width: clamp(140px, 38vmin, 380px);
+    width: clamp(160px, 44vmin, 420px);
 }
 
 .yapper {
@@ -71,7 +71,7 @@ body::before {
 
 .speech_bubble {
     position: absolute;
-    bottom: calc(100% - 8%);
+    bottom: calc(100% + 4px);
     left: 50%;
     transform: translateX(-50%);
     width: max-content;
@@ -111,6 +111,6 @@ body::before {
 
 .image_flex img {
     display: block;
-    width: clamp(44px, min(13vw, 18dvh), 150px);
+    width: clamp(44px, min(13vw, 15dvh), 110px);
     height: auto;
 }
