@@ -37,7 +37,7 @@ layout_stage = function() {
     stage.style.top = (oy + (vh - h) * 0.9) + "px";
     icon_row.style.top = (oy + vh - icon_row.offsetHeight) + "px";
     icon_row.style.bottom = "auto";
-    place_bubble();
+    if (typeof place_bubble == "function") place_bubble();
 }
 
 var layout_queued = false;
@@ -89,7 +89,7 @@ queue_place_bubble = function() {
     place_queued = true;
     requestAnimationFrame(function() {
         place_queued = false;
-        place_bubble();
+        if (typeof place_bubble == "function") place_bubble();
     });
 }
 
@@ -98,12 +98,12 @@ talking_start = function() {
     yapper.src = "images/yapping.png";
     yap_text.style.display = "flex";
     yap_box.textContent = "Hello!";
-    place_bubble();
+    if (typeof place_bubble == "function") place_bubble();
 
     last_timeout = setTimeout(function() {
         console.log("yapper yapping normally 2");
         yap_box.textContent = "Click or tap on the icons below to see what I'm up to!";
-        place_bubble();
+        if (typeof place_bubble == "function") place_bubble();
         last_timeout = setTimeout(talking_end, 4000);
     }, 2000);
 };
@@ -131,7 +131,7 @@ interrupt_yapping = function() {
     }
     yap_text.style.display = "flex";
     yap_box.textContent = yap_array[Math.floor(Math.random() * yap_array.length)];
-    place_bubble();
+    if (typeof place_bubble == "function") place_bubble();
     last_timeout = setTimeout(talking_end, 2000);
 }
 
