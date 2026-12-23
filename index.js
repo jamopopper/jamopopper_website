@@ -29,12 +29,21 @@ layout_stage = function() {
     var vh = vv ? vv.height : window.innerHeight;
     var ox = vv ? vv.offsetLeft : 0;
     var oy = vv ? vv.offsetTop : 0;
-    var w = Math.max(vw, vh * 3448 / 4592);
+    // Stage sized to cover the full layout viewport (including under
+    // floating UI) so the photo fills behind it, but positioned so
+    // the seat point lands where the visible-viewport framing puts it.
+    var lw = Math.max(vw, document.documentElement.clientWidth);
+    var lh = Math.max(vh, document.documentElement.clientHeight);
+    var w = Math.max(lw, lh * 3448 / 4592);
     var h = w * 4592 / 3448;
+    var vw_cover_w = Math.max(vw, vh * 3448 / 4592);
+    var vw_cover_h = vw_cover_w * 4592 / 3448;
+    var seat_x = ox + vw / 2;
+    var seat_y = oy + (vh - vw_cover_h) * 0.9 + 0.82 * vw_cover_h;
     stage.style.width = w + "px";
     stage.style.height = h + "px";
-    stage.style.left = (ox + (vw - w) / 2) + "px";
-    stage.style.top = (oy + (vh - h) * 0.9) + "px";
+    stage.style.left = (seat_x - 0.5 * w) + "px";
+    stage.style.top = (seat_y - 0.82 * h) + "px";
     icon_row.style.top = (oy + vh - icon_row.offsetHeight) + "px";
     icon_row.style.bottom = "auto";
     if (typeof place_bubble == "function") place_bubble();
