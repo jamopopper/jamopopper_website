@@ -121,4 +121,3 @@ setTimeout(() => {
 
 
 window.addEventListener("resize", move_yapper)
-window.addEventListener("orientationchange", move_yapper)
