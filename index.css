@@ -1,118 +1,95 @@
-* {
-    box-sizing: border-box;
-}
-
-html, body {
-    margin: 0;
-    padding: 0;
-}
-
 html {
-    background: #1a2b1a url("images/background.jpeg") no-repeat center 90%;
-    background-size: cover;
-}
-
-body {
     font-family: 'Courier', Courier, monospace;
-    font-size: calc(0.8rem + 0.9vw);
-    height: 100vh;
-    height: 100dvh;
-    overflow: hidden;
-    display: grid;
-    grid-template-rows: 1fr auto;
+    width: 100%;
+    height: 100%;
 }
 
-/* Fixed background layer instead of background-attachment: fixed,
-   which sizes/positions differently in Firefox Android, Chrome
-   Android, and iOS Safari (where it is ignored). */
 body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -2;
-    background: url("images/background.jpeg") no-repeat center 90%;
+    background: url("images/background.jpeg") no-repeat;
+    background-position: bottom 10% center;
     background-size: cover;
 }
 
-.cf-turnstile {
-    position: fixed;
-    top: 0;
-    left: 0;
-    z-index: 2;
+body {
+    transition: 0.5s;
+    font-size: calc(0.8rem + 0.9vw);
+    margin: 1%;
+    padding: 8px;
 }
 
-.stage {
-    min-height: 0;
-}
-
-/* Fallback position before JS scene-lock runs; JS sets left/top/width
-   so the feet stay on the log at every aspect ratio. */
-.yapper_wrap {
-    position: fixed;
-    left: 50%;
-    top: 81dvh;
-    transform: translate(-47%, -100%);
-    width: clamp(160px, 44vmin, 420px);
-    z-index: 1;
-}
-
-.yapper {
-    display: grid;
-}
-
-.yapper img {
-    grid-area: 1 / 1;
-    width: 100%;
-    height: auto;
-    display: block;
-}
-
-#whoosh {
-    z-index: -1;
-}
-
-.speech_bubble {
-    position: absolute;
-    bottom: calc(100% + 4px);
-    left: 50%;
-    transform: translateX(-50%);
-    width: max-content;
-    max-width: min(90vw, 420px);
-    display: flex;
-    justify-content: center;
-    z-index: 1;
-}
-
-@media (min-aspect-ratio: 4/3) {
-    .speech_bubble {
-        bottom: 68%;
-        left: calc(100% + 12px);
-        transform: none;
-        max-width: min(35vw, 420px);
-    }
-}
-
-.speech_bubble p {
+p {
     color: rgba(255, 255, 255, 0.9);
     background-color: rgba(0, 0, 0, 0.7);
     border-radius: 25px;
-    margin: 0;
+    margin: auto;
+    margin-bottom: 20px;
     padding: 10px 20px;
+    min-width: 50%;
+    max-width: 90%;
+    width: auto;
+    height: auto;
     text-align: center;
+}  
+
+.speech_bubble {
+    position: absolute; /* Position it relative to the viewport */
+    margin: 0px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    align-content: center;
+
+
 }
 
 .image_flex {
+    position: absolute; /* Position it relative to the viewport */
+    bottom: 0px;
+    left: 50%; /* Center horizontally */
+    transform: translateX(-50%); /* Center align */
+
+    width: max-content;
+    height: min-content;
     display: flex;
     flex-direction: row;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: flex-end;
-    gap: clamp(8px, 2vw, 32px);
-    padding: 0 8px calc(14px + env(safe-area-inset-bottom));
+    align-content: flex-end;
+
 }
 
 .image_flex img {
-    display: block;
-    width: clamp(44px, min(13vw, 15dvh), 110px);
-    height: auto;
+    max-height: 30dvh;
+    max-width: 15vw;
+    margin: 2vw;
+}
+
+.yapper {
+    margin-top: auto;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 0px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    align-content: flex-end;
+}
+
+.yapper img {
+    position: fixed; /* Position it relative to the viewport */
+    left: 50%; /* Center horizontally */
+    transform: translateX(-50%); /* Center align */
+    z-index: -1;
+    min-width: 16%;
+    min-height: 15%;
+    max-height: 20vw;
 }
