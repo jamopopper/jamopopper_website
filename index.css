@@ -26,7 +26,6 @@ html { scrollbar-width: none; }
    of the figure ~47% of canvas width. */
 .yapper {
     position: absolute;
-    width: min(34vw, 420px, 44dvh);
     transform: translate(-47%, -99.3%);
     pointer-events: none;
 }
