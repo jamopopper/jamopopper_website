@@ -42,21 +42,18 @@ body::before {
 }
 
 .stage {
-    display: grid;
-    place-items: end center;
-    padding-bottom: 2dvh;
     min-height: 0;
 }
 
-@media (max-aspect-ratio: 3/4) {
-    .stage {
-        padding-bottom: 8dvh;
-    }
-}
-
+/* Fallback position before JS scene-lock runs; JS sets left/top/width
+   so the feet stay on the log at every aspect ratio. */
 .yapper_wrap {
-    position: relative;
+    position: fixed;
+    left: 50%;
+    top: 81dvh;
+    transform: translate(-47%, -100%);
     width: clamp(160px, 44vmin, 420px);
+    z-index: 1;
 }
 
 .yapper {
