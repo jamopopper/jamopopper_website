@@ -2,6 +2,8 @@ html, body {
     margin: 0;
     padding: 0;
     background-color: #1a2b1a;
+    touch-action: none;
+    overscroll-behavior: none;
 }
 
 /* Safari iOS 26: fixed elements never paint under the floating bars.
