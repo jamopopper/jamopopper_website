@@ -23,9 +23,16 @@ place_bubble = function() {
     var wrap = document.getElementsByClassName("yapper_wrap")[0];
     var wrap_rect = wrap.getBoundingClientRect();
     yap_text.className = "speech_bubble side";
-    var fits_side = wrap_rect.right + 12 + yap_text.offsetWidth <= window.innerWidth - 8;
-    if (fits_side) return;
+    yap_text.style.maxWidth = "";
+    var avail_side = window.innerWidth - 8 - (wrap_rect.right + 12);
+    if (avail_side >= 200) {
+        if (yap_text.offsetWidth > avail_side) {
+            yap_text.style.maxWidth = avail_side + "px";
+        }
+        return;
+    }
     yap_text.className = "speech_bubble above";
+    yap_text.style.maxWidth = "";
     var fits_above = yap_text.offsetHeight + 8 <= wrap_rect.top - 8;
     if (!fits_above) {
         yap_text.className = "speech_bubble side";
