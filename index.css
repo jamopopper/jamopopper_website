@@ -20,3 +20,13 @@ html, body {
 
 html { scrollbar-width: none; }
 ::-webkit-scrollbar { display: none; }
+
+/* Character: positioned by JS at the seat point in photo coordinates.
+   Feet are at ~99.3% of the image canvas height, horizontal center
+   of the figure ~47% of canvas width. */
+.yapper {
+    position: absolute;
+    width: min(34vw, 420px, 44dvh);
+    transform: translate(-47%, -99.3%);
+    pointer-events: none;
+}

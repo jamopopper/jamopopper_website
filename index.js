@@ -10,3 +10,25 @@ window.addEventListener("resize", pin_scroll);
 window.addEventListener("orientationchange", pin_scroll);
 window.addEventListener("touchmove", function(e) { e.preventDefault(); }, { passive: false });
 window.addEventListener("wheel", function(e) { e.preventDefault(); }, { passive: false });
+
+// Anchor the character to the log: compute where the cover-cropped
+// photo actually renders inside the stage, then place the seat
+// point (50%, 82% of the photo) in stage pixels.
+var SEAT_X = 0.50, SEAT_Y = 0.82;
+var IMG_W = 3448, IMG_H = 4592;
+function layout_character() {
+    var stage = document.querySelector(".stage");
+    var yapper = document.querySelector(".yapper");
+    if (!stage || !yapper) return;
+    var W = stage.clientWidth, H = stage.clientHeight;
+    var scale = Math.max(W / IMG_W, H / IMG_H);
+    var rw = IMG_W * scale, rh = IMG_H * scale;
+    var ox = (W - rw) / 2;          // background-position: center
+    var oy = (H - rh) * 0.9;        // background-position: 90%
+    yapper.style.left = (ox + SEAT_X * rw) + "px";
+    yapper.style.top = (oy + SEAT_Y * rh) + "px";
+}
+layout_character();
+window.addEventListener("load", layout_character);
+window.addEventListener("resize", layout_character);
+window.addEventListener("orientationchange", layout_character);
