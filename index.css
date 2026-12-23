@@ -14,7 +14,7 @@ html, body {
     position: relative;
     width: 100%;
     height: calc(100dvh + 260px);
-    background: url("images/background.jpeg") no-repeat center 90%;
+    background: url("images/background.jpeg") no-repeat center 80%;
     background-size: cover;
 }
 
