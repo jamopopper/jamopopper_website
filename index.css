@@ -2,12 +2,18 @@
 
 html, body { margin: 0; padding: 0; }
 
+html, body {
+    overflow: hidden;
+    overscroll-behavior: none;
+    height: 100%;
+}
+
 body {
     font-family: 'Courier', Courier, monospace;
     font-size: calc(0.8rem + 0.9vw);
-    height: 100vh;
-    overflow: hidden;
     background: #1a2b1a;
+    position: fixed;
+    inset: 0;
 }
 
 /* The stage is the photo's own rectangle (3448x4592), scaled to cover

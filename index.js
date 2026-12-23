@@ -15,6 +15,49 @@ let yap_array = [
 var last_timeout;
 var a = Math.floor(Math.random()*750 + 750);
 
+
+// Anchor the stage to the visual viewport (what is actually visible,
+// excluding floating browser/OS UI) in exact pixels. The character
+// stays at (50%, 82%) inside the stage, i.e. on the log, while the
+// stage itself tracks the visible rectangle in every browser.
+var stage = document.getElementsByClassName("stage")[0];
+var icon_row = document.getElementsByClassName("image_flex")[0];
+
+layout_stage = function() {
+    var vv = window.visualViewport;
+    var vw = vv ? vv.width : window.innerWidth;
+    var vh = vv ? vv.height : window.innerHeight;
+    var ox = vv ? vv.offsetLeft : 0;
+    var oy = vv ? vv.offsetTop : 0;
+    var w = Math.max(vw, vh * 3448 / 4592);
+    var h = w * 4592 / 3448;
+    stage.style.width = w + "px";
+    stage.style.height = h + "px";
+    stage.style.left = (ox + (vw - w) / 2) + "px";
+    stage.style.top = (oy + (vh - h) * 0.9) + "px";
+    icon_row.style.top = (oy + vh - icon_row.offsetHeight) + "px";
+    icon_row.style.bottom = "auto";
+    place_bubble();
+}
+
+var layout_queued = false;
+queue_layout_stage = function() {
+    if (layout_queued) return;
+    layout_queued = true;
+    requestAnimationFrame(function() {
+        layout_queued = false;
+        layout_stage();
+    });
+}
+
+layout_stage();
+window.addEventListener("resize", queue_layout_stage);
+window.addEventListener("orientationchange", queue_layout_stage);
+if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", queue_layout_stage);
+    window.visualViewport.addEventListener("scroll", queue_layout_stage);
+}
+
 // Bubble placement by measurement: side if it fits on the side
 // (default when both fit), above only when the side does not fit
 // but above does, side with wrapping as the last resort.
@@ -24,7 +67,8 @@ place_bubble = function() {
     var wrap_rect = wrap.getBoundingClientRect();
     yap_text.className = "speech_bubble side";
     yap_text.style.maxWidth = "";
-    var avail_side = window.innerWidth - 8 - (wrap_rect.right + 12);
+    var vv_w = window.visualViewport ? window.visualViewport.offsetLeft + window.visualViewport.width : window.innerWidth;
+    var avail_side = vv_w - 8 - (wrap_rect.right + 12);
     if (avail_side >= 200) {
         if (yap_text.offsetWidth > avail_side) {
             yap_text.style.maxWidth = avail_side + "px";
