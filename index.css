@@ -85,7 +85,7 @@ body::before {
 
 @media (min-aspect-ratio: 4/3) {
     .speech_bubble {
-        bottom: 55%;
+        bottom: 68%;
         left: calc(100% + 12px);
         transform: none;
         max-width: min(35vw, 420px);
@@ -108,7 +108,7 @@ body::before {
     justify-content: center;
     align-items: flex-end;
     gap: clamp(8px, 2vw, 32px);
-    padding: 0 8px calc(8px + env(safe-area-inset-bottom));
+    padding: 0 8px calc(14px + env(safe-area-inset-bottom));
 }
 
 .image_flex img {

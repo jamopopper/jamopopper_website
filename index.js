@@ -71,7 +71,7 @@ setTimeout(() => {
 // (same cover math the browser uses) and put the character's feet
 // exactly there, at every aspect ratio.
 var BG_W = 3448, BG_H = 4592;
-var SEAT_X = 0.50, SEAT_Y = 0.81;
+var SEAT_X = 0.50, SEAT_Y = 0.820;
 var BG_POS_X = 0.50, BG_POS_Y = 0.90;
 var yapper_wrap = document.getElementsByClassName("yapper_wrap")[0];
 
