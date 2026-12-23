@@ -25,7 +25,7 @@ function layout_character() {
     var scale = Math.max(W / IMG_W, H / IMG_H);
     var rw = IMG_W * scale, rh = IMG_H * scale;
     var ox = (W - rw) / 2;          // background-position: center
-    var oy = (H - rh) * 0.8;        // background-position: 80%
+    var oy = (H - rh) * 1.0;        // background-position: 100%
     yapper.style.width = (CHAR_W_FRAC * rw) + "px";
     yapper.style.left = (ox + SEAT_X * rw) + "px";
     yapper.style.top = (oy + SEAT_Y * rh) + "px";
