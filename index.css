@@ -47,3 +47,22 @@ html { scrollbar-width: none; }
     top: 100px;
     z-index: 3;
 }
+
+.icon_rail a {
+    position: absolute;
+    z-index: 2;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(0.6);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.icon_rail.show a {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%) scale(1);
+}
+.icon_rail img {
+    display: block;
+    width: 100%;
+    height: auto;
+}

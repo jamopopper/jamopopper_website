@@ -22,6 +22,7 @@ function layout_character() {
     var rw = IMG_W * scale, rh = IMG_H * scale;
     var ox = (W - rw) / 2;
     var oy = (H - rh) * 1.0;
+    layout_icons(ox + SEAT_X * rw, oy + SEAT_Y * rh, CHAR_W_FRAC * rw);
     parts.forEach(function(part) {
         part.style.width = (CHAR_W_FRAC * rw) + "px";
         part.style.left = (ox + SEAT_X * rw) + "px";
@@ -78,7 +79,7 @@ var talking_start = function() {
     yapper_img.src = "images/yapping.png";
     show_bubble("Hello!");
     last_timeout = setTimeout(function() {
-        show_bubble("Click or tap on the icons below to see what I'm up to!");
+        show_bubble("Tap on me to see the buttons!");
         last_timeout = setTimeout(talking_end, 4000);
     }, 2000);
 };
@@ -110,3 +111,35 @@ requestAnimationFrame(settle_layout);
 setTimeout(settle_layout, 100);
 setTimeout(settle_layout, 300);
 setTimeout(settle_layout, 1000);
+
+var icon_rail = document.querySelector(".icon_rail");
+var icon_links = icon_rail.querySelectorAll("a");
+var icons_timeout;
+function layout_icons(seat_x, seat_y, char_w) {
+    var radius = char_w * 0.95;
+    var size = Math.max(40, Math.min(72, char_w * 0.34));
+    icon_links.forEach(function(link, i) {
+        var angle = (150 + i * 15) * Math.PI / 180;
+        var x = seat_x - Math.cos(angle - Math.PI) * radius;
+        var y = seat_y - char_w * 0.45 + Math.sin(angle - Math.PI) * radius * 1.15;
+        link.style.width = size + "px";
+        link.style.left = x + "px";
+        link.style.top = y + "px";
+        link.style.setProperty("--dx", ((seat_x - x) * 0.55) + "px");
+        link.style.setProperty("--dy", ((seat_y - char_w * 0.45 - y) * 0.55) + "px");
+        link.style.transitionDelay = (i * 0.04) + "s";
+    });
+}
+function show_icons() {
+    icon_rail.classList.add("show");
+    clearTimeout(icons_timeout);
+    icons_timeout = setTimeout(function() {
+        icon_rail.classList.remove("show");
+    }, 2500);
+}
+var base_interrupt = interrupt_yapping;
+interrupt_yapping = function() {
+    base_interrupt();
+    show_icons();
+};
+layout_character();
