@@ -6,10 +6,6 @@ html, body {
     overscroll-behavior: none;
 }
 
-/* Safari iOS 26: fixed elements never paint under the floating bars.
-   In-flow content taller than the screen does. Stage overhangs the
-   viewport by 100px top / 160px bottom; JS scrolls to the middle
-   and locks there, so the photo runs under both bars. */
 .stage {
     position: relative;
     width: 100%;
@@ -21,9 +17,6 @@ html, body {
 html { scrollbar-width: none; }
 ::-webkit-scrollbar { display: none; }
 
-/* Character: positioned by JS at the seat point in photo coordinates.
-   Feet are at ~99.3% of the image canvas height, horizontal center
-   of the figure ~47% of canvas width. */
 .yapper, .tail {
     position: absolute;
     transform: translate(-47%, -99.3%);
@@ -32,8 +25,6 @@ html { scrollbar-width: none; }
 
 .yapper { pointer-events: auto; cursor: pointer; }
 
-/* Speech bubble, original styling. Positioned by JS relative to
-   the character: side if it fits there, above if it does not. */
 .speech_bubble {
     position: absolute;
     display: none;

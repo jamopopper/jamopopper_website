@@ -1,6 +1,5 @@
-// Rebuild step 1: background only. Scroll the overhanging stage to
-// its middle so the photo shows under Safari's floating bars, and
-// prevent scrolling input instead of fighting it after the fact.
+
+
 function pin_scroll() {
     window.scrollTo(0, 100);
 }
@@ -11,11 +10,8 @@ window.addEventListener("orientationchange", pin_scroll);
 window.addEventListener("touchmove", function(e) { e.preventDefault(); }, { passive: false });
 window.addEventListener("wheel", function(e) { e.preventDefault(); }, { passive: false });
 
-// Anchor the character to the log: compute where the cover-cropped
-// photo actually renders inside the stage, then place the seat
-// point (50%, 82% of the photo) in stage pixels.
 var SEAT_X = 0.50, SEAT_Y = 0.80;
-var CHAR_W_FRAC = 0.20; // character width as fraction of rendered photo width
+var CHAR_W_FRAC = 0.20;
 var IMG_W = 3448, IMG_H = 4592;
 function layout_character() {
     var stage = document.querySelector(".stage");
@@ -24,8 +20,8 @@ function layout_character() {
     var W = stage.clientWidth, H = stage.clientHeight;
     var scale = Math.max(W / IMG_W, H / IMG_H);
     var rw = IMG_W * scale, rh = IMG_H * scale;
-    var ox = (W - rw) / 2;          // background-position: center
-    var oy = (H - rh) * 1.0;        // background-position: 100%
+    var ox = (W - rw) / 2;
+    var oy = (H - rh) * 1.0;
     parts.forEach(function(part) {
         part.style.width = (CHAR_W_FRAC * rw) + "px";
         part.style.left = (ox + SEAT_X * rw) + "px";
@@ -37,9 +33,6 @@ window.addEventListener("load", layout_character);
 window.addEventListener("resize", layout_character);
 window.addEventListener("orientationchange", layout_character);
 
-// Speech bubble: same behavior as main — yap cycle, click to
-// interrupt. Placement measured: side by default, above only
-// when the side does not fit.
 var yapper_img = document.getElementById("yapping_man");
 var bubble = document.querySelector(".speech_bubble");
 var yap_box = document.getElementById("yap_text");
@@ -54,7 +47,7 @@ function place_bubble() {
     var stage = document.querySelector(".stage");
     var r = yapper_img.getBoundingClientRect();
     var sr = stage.getBoundingClientRect();
-    // character rect in stage coordinates
+
     var cx = r.left - sr.left, cy = r.top - sr.top;
     var vw = window.innerWidth;
     bubble.style.maxWidth = "420px";
@@ -69,7 +62,7 @@ function place_bubble() {
     } else {
         bubble.style.maxWidth = Math.min(420, vw - 24) + "px";
         bw = bubble.offsetWidth; bh = bubble.offsetHeight;
-        bubble.style.left = ((vw - bw) / 2) + "px"; // centered on screen
+        bubble.style.left = ((vw - bw) / 2) + "px";
         bubble.style.top = (cy - bh - 8) + "px";
     }
 }
