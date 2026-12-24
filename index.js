@@ -79,7 +79,7 @@ var talking_start = function() {
     yapper_img.src = "images/yapping.png";
     show_bubble("Hello!");
     last_timeout = setTimeout(function() {
-        show_bubble("Tap on me to see the buttons!");
+        show_bubble("Click or tap on me to see what I'm up to!");
         last_timeout = setTimeout(talking_end, 4000);
     }, 2000);
 };
