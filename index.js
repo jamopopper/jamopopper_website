@@ -15,6 +15,7 @@ function layout_icons(seat_x, seat_y, char_w) {
     var size = Math.max(40, Math.min(72, char_w * 0.34));
     var radius = Math.min(char_w * 0.88, seat_x - size / 2 - 4,
         (seat_y - char_w * 0.45 - 104 - size / 2) / 0.55);
+    size = Math.min(size, radius * 0.34);
     icon_links.forEach(function(link, i) {
         var angle = (151.5 + i * 19 - 180) * Math.PI / 180;
         var x = seat_x - Math.cos(angle) * radius;
