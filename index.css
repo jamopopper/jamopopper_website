@@ -47,13 +47,13 @@ html, body {
     opacity: 0;
     pointer-events: none;
     transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(0);
-    transition: transform 0.18s ease, opacity 0s 0.18s;
+    transition: transform 0.18s ease var(--d, 0s), opacity 0s calc(0.18s + var(--d, 0s));
 }
 .icon_rail.show a {
     opacity: 1;
     pointer-events: auto;
     transform: translate(-50%, -50%);
-    transition: transform 0.18s ease, opacity 0s;
+    transition: transform 0.18s ease var(--d, 0s), opacity 0s var(--d, 0s);
 }
 .icon_rail img {
     display: block;
