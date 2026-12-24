@@ -29,3 +29,23 @@ html { scrollbar-width: none; }
     transform: translate(-47%, -99.3%);
     pointer-events: none;
 }
+
+.yapper { pointer-events: auto; cursor: pointer; }
+
+/* Speech bubble, original styling. Positioned by JS relative to
+   the character: side if it fits there, above if it does not. */
+.speech_bubble {
+    position: absolute;
+    display: none;
+    font-family: 'Courier', Courier, monospace;
+    font-size: calc(0.8rem + 0.9vw);
+    z-index: 2;
+}
+.speech_bubble p {
+    color: rgba(255, 255, 255, 0.9);
+    background-color: rgba(0, 0, 0, 0.7);
+    border-radius: 25px;
+    margin: 0;
+    padding: 10px 20px;
+    text-align: center;
+}
