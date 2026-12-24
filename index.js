@@ -118,9 +118,9 @@ var icons_timeout;
 function layout_icons(seat_x, seat_y, char_w) {
     if (typeof icon_links === "undefined" || !icon_links) return;
     var radius = char_w * 0.82;
-    var size = Math.max(40, Math.min(72, char_w * 0.34));
+    var size = Math.max(36, Math.min(64, char_w * 0.29));
     icon_links.forEach(function(link, i) {
-        var angle = (157.5 + i * 15) * Math.PI / 180;
+        var angle = (151.5 + i * 19) * Math.PI / 180;
         var x = seat_x - Math.cos(angle - Math.PI) * radius;
         var y = seat_y - char_w * 0.45 + Math.sin(angle - Math.PI) * radius * 1.15;
         link.style.width = size + "px";
