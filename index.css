@@ -50,7 +50,7 @@ html { scrollbar-width: none; }
 
 .icon_rail a {
     position: absolute;
-    z-index: 2;
+    z-index: 0;
     opacity: 0;
     pointer-events: none;
     transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(0.6);
@@ -65,4 +65,8 @@ html { scrollbar-width: none; }
     display: block;
     width: 100%;
     height: auto;
+}
+
+.yapper, .tail {
+    z-index: 1;
 }
