@@ -69,7 +69,7 @@ function place_bubble() {
     } else {
         bubble.style.maxWidth = Math.min(420, vw - 24) + "px";
         bw = bubble.offsetWidth; bh = bubble.offsetHeight;
-        bubble.style.left = Math.max(12, cx + r.width / 2 - bw / 2) + "px";
+        bubble.style.left = ((vw - bw) / 2) + "px"; // centered on screen
         bubble.style.top = (cy - bh - 8) + "px";
     }
 }
