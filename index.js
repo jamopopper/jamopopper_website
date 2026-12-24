@@ -19,16 +19,18 @@ var CHAR_W_FRAC = 0.20; // character width as fraction of rendered photo width
 var IMG_W = 3448, IMG_H = 4592;
 function layout_character() {
     var stage = document.querySelector(".stage");
-    var yapper = document.querySelector(".yapper");
-    if (!stage || !yapper) return;
+    var parts = document.querySelectorAll(".yapper, .tail");
+    if (!stage || !parts.length) return;
     var W = stage.clientWidth, H = stage.clientHeight;
     var scale = Math.max(W / IMG_W, H / IMG_H);
     var rw = IMG_W * scale, rh = IMG_H * scale;
     var ox = (W - rw) / 2;          // background-position: center
     var oy = (H - rh) * 1.0;        // background-position: 100%
-    yapper.style.width = (CHAR_W_FRAC * rw) + "px";
-    yapper.style.left = (ox + SEAT_X * rw) + "px";
-    yapper.style.top = (oy + SEAT_Y * rh) + "px";
+    parts.forEach(function(part) {
+        part.style.width = (CHAR_W_FRAC * rw) + "px";
+        part.style.left = (ox + SEAT_X * rw) + "px";
+        part.style.top = (oy + SEAT_Y * rh) + "px";
+    });
 }
 layout_character();
 window.addEventListener("load", layout_character);
