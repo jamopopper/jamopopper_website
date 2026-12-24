@@ -46,7 +46,7 @@ html, body {
     position: absolute;
     pointer-events: none;
     transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0);
-    transition: transform 0.25s ease;
+    transition: transform 0.18s ease;
 }
 .icon_rail.show a {
     pointer-events: auto;
