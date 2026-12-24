@@ -44,13 +44,16 @@ html, body {
 }
 .icon_rail a {
     position: absolute;
+    opacity: 0;
     pointer-events: none;
-    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0);
-    transition: transform 0.18s ease;
+    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(0);
+    transition: transform 0.18s ease, opacity 0s 0.18s;
 }
 .icon_rail.show a {
+    opacity: 1;
     pointer-events: auto;
     transform: translate(-50%, -50%);
+    transition: transform 0.18s ease, opacity 0s;
 }
 .icon_rail img {
     display: block;
