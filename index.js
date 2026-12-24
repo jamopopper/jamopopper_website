@@ -21,8 +21,8 @@ function layout_icons(seat_x, seat_y, char_w) {
         link.style.width = size + "px";
         link.style.left = x + "px";
         link.style.top = y + "px";
-        link.style.setProperty("--dx", ((seat_x - x) * 0.55) + "px");
-        link.style.setProperty("--dy", ((seat_y - char_w * 0.45 - y) * 0.55) + "px");
+        link.style.setProperty("--dx", ((seat_x - x) * 0.9) + "px");
+        link.style.setProperty("--dy", ((seat_y - char_w * 0.45 - y) * 0.9) + "px");
         link.style.transitionDelay = (i * 0.04) + "s";
     });
 }
