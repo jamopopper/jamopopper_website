@@ -95,3 +95,18 @@ var interrupt_yapping = function() {
     last_timeout = setTimeout(talking_end, 2000);
 };
 last_timeout = setTimeout(talking_start, Math.floor(Math.random() * 750 + 750));
+
+function settle_layout() {
+    pin_scroll();
+    layout_character();
+    place_bubble();
+}
+window.addEventListener("load", settle_layout);
+document.addEventListener("DOMContentLoaded", settle_layout);
+if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", settle_layout);
+}
+requestAnimationFrame(settle_layout);
+setTimeout(settle_layout, 100);
+setTimeout(settle_layout, 300);
+setTimeout(settle_layout, 1000);
