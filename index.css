@@ -49,3 +49,10 @@ html { scrollbar-width: none; }
     padding: 10px 20px;
     text-align: center;
 }
+
+.cf-turnstile {
+    position: absolute;
+    left: 0;
+    top: 100px;
+    z-index: 3;
+}
