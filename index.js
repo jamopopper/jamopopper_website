@@ -12,7 +12,7 @@ var yap_array = [
 var last_timeout, icons_timeout;
 
 function layout_icons(seat_x, seat_y, char_w) {
-    var radius = char_w * 0.82;
+    var radius = char_w * 0.88;
     var size = Math.max(36, Math.min(64, char_w * 0.29));
     icon_links.forEach(function(link, i) {
         var angle = (151.5 + i * 19 - 180) * Math.PI / 180;
