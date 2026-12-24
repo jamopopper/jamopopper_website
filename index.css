@@ -22,6 +22,7 @@ html, body {
 .yapper { pointer-events: auto; cursor: pointer; }
 .speech_bubble {
     position: absolute;
+    width: max-content;
     z-index: 2;
     display: none;
     font-family: 'Courier', Courier, monospace;
