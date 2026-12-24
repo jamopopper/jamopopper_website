@@ -54,7 +54,7 @@ function place_bubble() {
     } else {
         bubble.style.maxWidth = Math.min(420, window.innerWidth - 24) + "px";
         bubble.style.left = ((window.innerWidth - bubble.offsetWidth) / 2) + "px";
-        bubble.style.top = (cy - bubble.offsetHeight - 24) + "px";
+        bubble.style.top = (cy - bubble.offsetHeight - 48) + "px";
     }
 }
 
