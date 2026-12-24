@@ -14,7 +14,7 @@ window.addEventListener("wheel", function(e) { e.preventDefault(); }, { passive:
 // Anchor the character to the log: compute where the cover-cropped
 // photo actually renders inside the stage, then place the seat
 // point (50%, 82% of the photo) in stage pixels.
-var SEAT_X = 0.50, SEAT_Y = 0.79;
+var SEAT_X = 0.50, SEAT_Y = 0.805;
 var CHAR_W_FRAC = 0.20; // character width as fraction of rendered photo width
 var IMG_W = 3448, IMG_H = 4592;
 function layout_character() {
