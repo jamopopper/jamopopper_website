@@ -4,33 +4,28 @@ html, body {
     background-color: #1a2b1a;
     touch-action: none;
     overscroll-behavior: none;
+    scrollbar-width: none;
 }
-
+::-webkit-scrollbar { display: none; }
 .stage {
     position: relative;
     width: 100%;
     height: calc(100dvh + 260px);
-    background: url("images/background.jpeg") no-repeat center 100%;
-    background-size: cover;
+    background: url("images/background.jpeg") no-repeat center 100% / cover;
 }
-
-html { scrollbar-width: none; }
-::-webkit-scrollbar { display: none; }
-
 .yapper, .tail {
     position: absolute;
+    z-index: 1;
     transform: translate(-47%, -99.3%);
     pointer-events: none;
 }
-
 .yapper { pointer-events: auto; cursor: pointer; }
-
 .speech_bubble {
     position: absolute;
+    z-index: 2;
     display: none;
     font-family: 'Courier', Courier, monospace;
     font-size: calc(0.8rem + 0.9vw);
-    z-index: 2;
 }
 .speech_bubble p {
     color: rgba(255, 255, 255, 0.9);
@@ -40,33 +35,25 @@ html { scrollbar-width: none; }
     padding: 10px 20px;
     text-align: center;
 }
-
 .cf-turnstile {
     position: absolute;
+    z-index: 3;
     left: 0;
     top: 100px;
-    z-index: 3;
 }
-
 .icon_rail a {
     position: absolute;
-    z-index: 0;
     opacity: 0;
     pointer-events: none;
-    transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(0.6);
+    transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.6);
     transition: opacity 0.35s ease, transform 0.35s ease;
 }
 .icon_rail.show a {
     opacity: 1;
     pointer-events: auto;
-    transform: translate(-50%, -50%) scale(1);
+    transform: translate(-50%, -50%);
 }
 .icon_rail img {
     display: block;
     width: 100%;
-    height: auto;
-}
-
-.yapper, .tail {
-    z-index: 1;
 }
