@@ -25,7 +25,7 @@ function layout_icons(seat_x, seat_y, char_w) {
         link.style.top = y + "px";
         link.style.setProperty("--dx", ((seat_x - x) * 0.9) + "px");
         link.style.setProperty("--dy", ((seat_y - char_w * 0.45 - y) * 0.9) + "px");
-        link.style.transitionDelay = (i * 0.04) + "s";
+        link.style.transitionDelay = (i * 0.02) + "s";
     });
 }
 
@@ -56,7 +56,7 @@ function place_bubble() {
     } else {
         bubble.style.maxWidth = Math.min(420, window.innerWidth - 24) + "px";
         bubble.style.left = ((window.innerWidth - bubble.offsetWidth) / 2) + "px";
-        bubble.style.top = (cy - bubble.offsetHeight - 48) + "px";
+        bubble.style.top = (cy - bubble.offsetHeight - 36) + "px";
     }
 }
 
