@@ -1,123 +1,107 @@
-var yapper = document.getElementById("yapping_man");
-var yapper_tail = document.getElementById("whoosh");
-var yap_text = document.getElementsByClassName("speech_bubble")[0];
-
-var yap_box = null;
-if (yap_text == undefined) {
-    console.log("yap_text is undefined")
-} else {
-    yap_box = yap_text.childNodes[1]
-}
-let yap_array = [
+var stage = document.querySelector(".stage");
+var yapper_img = document.getElementById("yapping_man");
+var parts = document.querySelectorAll(".yapper, .tail");
+var bubble = document.querySelector(".speech_bubble");
+var yap_box = document.getElementById("yap_text");
+var icon_rail = document.querySelector(".icon_rail");
+var icon_links = icon_rail.querySelectorAll("a");
+var yap_array = [
     "That tickles!", "Don't do that!", "I'm not an icon!", "Whoops!", "Hey there!", "Hehe!",
     "UwU", "OwO", "Yay!", "Ligma Balls", "Sugma Nuts", "Xiaohongshu!"
 ];
-var last_timeout;
-var a = Math.floor(Math.random()*750 + 750);
+var last_timeout, icons_timeout;
 
-move_yapper = function() {
-    console.log("moving yapper");
-    if (window.innerHeight / window.innerWidth > 4/3) {
-        yapper.style.bottom = "20%";
-        yapper_tail.style.bottom = "20%";
-    } else {
-        yapper.style.bottom = "calc(20% + " + 
-        (((window.innerHeight / window.innerWidth) - 4/3) * (-10)).toString() + "vw)";
-        yapper_tail.style.bottom = "calc(20% + " + 
-        (((window.innerHeight / window.innerWidth) - 4/3) * (-10)).toString() + "vw)";
-    }
-    console.log("setting yap_box location");
-    if (window.innerHeight / window.innerWidth > 3/2) {
-        console.log("text above yapper");
-        if (yap_text != undefined) {
-            yap_text.style.bottom = "35%";
-            yap_text.style.right = "50%";
-            yap_text.style.transform = "translateX(50%)";
-            yap_text.style.maxWidth = "90vw";
+function layout_icons(seat_x, seat_y, char_w) {
+    var size = Math.max(40, Math.min(72, char_w * 0.34));
+    var radius = Math.min(char_w * 0.88, seat_x - size / 2 - 4,
+        (seat_y - char_w * 0.45 - 104 - size / 2) / 0.55);
+    size = Math.min(size, radius * 0.34);
+    icon_links.forEach(function(link, i) {
+        var angle = (151.5 + i * 19 - 180) * Math.PI / 180;
+        var x = seat_x - Math.cos(angle) * radius;
+        var y = seat_y - char_w * 0.45 + Math.sin(angle) * radius * 1.15;
+        link.style.width = size + "px";
+        link.style.left = x + "px";
+        link.style.top = y + "px";
+        link.style.setProperty("--dx", ((seat_x - x) * 0.9) + "px");
+        link.style.setProperty("--dy", ((seat_y - char_w * 0.45 - y) * 0.9) + "px");
+        link.style.setProperty("--d", (i * 0.02) + "s");
+    });
+}
 
-        }
-    } else if (window.innerHeight / window.innerWidth > 4/3) {
-        console.log("text next to yapper");
-        if (yap_text != undefined) {
-            yap_text.style.bottom = "calc(35% + " + 
-            (((window.innerHeight / window.innerWidth) - 3/2) * (-10)).toString() + "vw)";
-            yap_text.style.right = "50%";
-            yap_text.style.transform = "translateX(50%)";
-            yap_text.style.maxWidth = "35vw";
-        }
-    } else if (window.innerHeight / window.innerWidth > 1) {
-        console.log("text next to yapper");
-        if (yap_text != undefined) {
-            yap_text.style.bottom = "calc(35% + " + 
-            (((window.innerHeight / window.innerWidth) - 3/2) * (-10)).toString() + "vw)";
-            yap_text.style.right =  "calc(40% + " +
-            (((1 - window.innerHeight / window.innerWidth)) * (-30)).toString() + "%)";
-            yap_text.style.transform = "translateX(calc(100% + " + 
-            (((window.innerHeight / window.innerWidth) - 1) * (-150)).toString() + "%)";
-            yap_text.style.maxWidth = "35vw";
-        }
+function layout_character() {
+    var W = stage.clientWidth, H = stage.clientHeight;
+    var scale = Math.max(W / 3448, H / 4592);
+    var rw = 3448 * scale, rh = 4592 * scale;
+    var seat_x = (W - rw) / 2 + 0.5 * rw;
+    var seat_y = H - rh + 0.8 * rh;
+    parts.forEach(function(part) {
+        part.style.width = (0.2 * rw) + "px";
+        part.style.left = seat_x + "px";
+        part.style.top = seat_y + "px";
+    });
+    layout_icons(seat_x, seat_y, 0.2 * rw);
+}
+
+function place_bubble() {
+    if (bubble.style.display !== "block") return;
+    var r = yapper_img.getBoundingClientRect();
+    var sr = stage.getBoundingClientRect();
+    var cx = r.left - sr.left, cy = r.top - sr.top;
+    var side_avail = window.innerWidth - r.right + r.width * 0.08 - 24;
+    if (side_avail >= 200) {
+        bubble.style.maxWidth = Math.min(420, side_avail) + "px";
+        bubble.style.left = (cx + r.width * 0.92 + 12) + "px";
+        bubble.style.top = (cy + r.height * 0.1) + "px";
     } else {
-        console.log("text next to yapper");
-        if (yap_text != undefined) {
-            yap_text.style.bottom = "calc(35% + " + 
-            (((window.innerHeight / window.innerWidth) - 3/2) * (-10)).toString() + "vw)";
-            yap_text.style.right = "40%";
-            yap_text.style.transform = "translateX(100%)";
-            yap_text.style.maxWidth = "35vw";
-        }
+        bubble.style.maxWidth = Math.min(420, window.innerWidth - 24) + "px";
+        bubble.style.left = ((window.innerWidth - bubble.offsetWidth) / 2) + "px";
+        bubble.style.top = (cy - bubble.offsetHeight - 24) + "px";
     }
 }
 
+function settle_layout() {
+    window.scrollTo(0, 100);
+    layout_character();
+    place_bubble();
+}
+["load", "resize", "orientationchange"].forEach(function(event) {
+    window.addEventListener(event, settle_layout);
+});
+document.addEventListener("DOMContentLoaded", settle_layout);
+if (window.visualViewport) window.visualViewport.addEventListener("resize", settle_layout);
+["touchmove", "wheel"].forEach(function(event) {
+    window.addEventListener(event, function(e) { e.preventDefault(); }, { passive: false });
+});
+settle_layout();
+requestAnimationFrame(settle_layout);
+[100, 300, 1000].forEach(function(ms) { setTimeout(settle_layout, ms); });
 
-talking_start = function() {
-    console.log("yapper yapping normally");
-    yapper.src = "images/yapping.png";
-    yap_text.style.display = "block";
-    yap_box.textContent = "Hello!";
-
+function show_bubble(text) {
+    yap_box.textContent = text;
+    bubble.style.display = "block";
+    place_bubble();
+}
+function talking_start() {
+    yapper_img.src = "images/yapping.png";
+    show_bubble("Hello!");
     last_timeout = setTimeout(function() {
-        console.log("yapper yapping normally 2");
-        yap_box.textContent = "Click or tap on the icons below to see what I'm up to!";
+        show_bubble("Click or tap on me to see what I'm up to!");
         last_timeout = setTimeout(talking_end, 4000);
     }, 2000);
-};
-
-talking_end = function() {
-    console.log("yapper stopped yapping");
-    yapper.src = "images/silent.png";
-    yap_text.style.display = "none";
-    yap_box.textContent = "";
-
-    a = Math.floor(Math.random()*10000 + 10000);
-    last_timeout = setTimeout(talking_start,a);
-};
-
-interrupt_yapping = function() {
-    console.log("yapper interrupted");
-    if (yap_text == undefined) {
-        console.log("yap_text is undefined")
-        return;
-    }
+}
+function talking_end() {
+    yapper_img.src = "images/silent.png";
+    bubble.style.display = "none";
+    last_timeout = setTimeout(talking_start, Math.random() * 10000 + 10000);
+}
+function interrupt_yapping() {
     clearTimeout(last_timeout);
-    if (yapper.src.includes("silent.png")) {
-        console.log("yapper was silent");
-        yapper.src = "images/yapping.png"
-    }
-    yap_text.style.display = "block";
-    yap_box.textContent = yap_array[Math.floor(Math.random() * yap_array.length)];
+    yapper_img.src = "images/yapping.png";
+    show_bubble(yap_array[Math.floor(Math.random() * yap_array.length)]);
     last_timeout = setTimeout(talking_end, 2000);
+    icon_rail.classList.add("show");
+    clearTimeout(icons_timeout);
+    icons_timeout = setTimeout(function() { icon_rail.classList.remove("show"); }, 2500);
 }
-
-move_yapper();
-if (yap_text != undefined) {
-    console.log("yap_text is defined");
-    last_timeout = setTimeout(talking_start,a);
-}
-
-document.body.style.transform = 'translateZ(0)';
-setTimeout(() => {
-    document.body.style.transform = '';
-}, 0);
-
-
-window.addEventListener("resize", move_yapper)
+last_timeout = setTimeout(talking_start, Math.random() * 750 + 750);
